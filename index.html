@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="normal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Will Wood · панель фаната</title>
+  <meta name="description" content="Дашборд для поездки на концерт Will Wood: погода в городе, книга в дорогу, сетлист вечера и чек-лист вещей.">
+  <meta name="theme-color" content="#141110">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiBmaWxsPSIjMTcxMTBkIi8+PHRleHQgeD0iMTYiIHk9IjI0IiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIyMSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2MxMjcyZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+VzwvdGV4dD48L3N2Zz4=">
+  <script>
+    // Применяем сохранённую тему до первой отрисовки, чтобы не было вспышки чужой палитры.
+    (function () {
+      try {
+        var saved = window.localStorage.getItem('willwood.dashboard.theme.v1');
+        var allowed = ['normal', 'everything', 'selfish', 'in-case'];
+        if (allowed.indexOf(saved) !== -1) {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (error) {
+        /* localStorage может быть недоступен — остаётся тема по умолчанию. */
+      }
+    })();
+  </script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к панели</a>
+
+  <header class="hero">
+    <div class="hero__inner">
+      <p class="hero__kicker">Панель фаната · поездка на концерт</p>
+      <h1 class="hero__title">
+        <span class="hero__line">Will</span>
+        <span class="hero__line hero__line--ghost">Wood</span>
+      </h1>
+      <p class="hero__lead">
+        Пианист, певец и комик из Нью-Джерси. Один экран перед концертом: погода в городе,
+        книга в дорогу, сетлист вечера и то, что стоит положить в сумку.
+      </p>
+      <ul class="hero__facts" aria-label="Кратко об исполнителе">
+        <li class="hero__fact">Нью-Джерси</li>
+        <li class="hero__fact">род. 26.06.1993</li>
+        <li class="hero__fact">дарк-кабаре</li>
+        <li class="hero__fact">альбомы 2015–2022</li>
+      </ul>
+      <div class="hero__actions">
+        <button class="btn btn--light" id="refresh-all" type="button">Обновить данные</button>
+        <p class="hero__note">Погода — Open-Meteo, книги — Open Library. Оба сервиса отвечают по сети.</p>
+      </div>
+    </div>
+    <p class="hero__stamp" aria-hidden="true"><span>Fan panel</span><span id="hero-stamp-year">LP 2020</span></p>
+  </header>
+
+  <section class="themes" aria-labelledby="themes-title">
+    <div class="themes__inner">
+      <div class="themes__head">
+        <h2 class="themes__title" id="themes-title">Тема альбома</h2>
+        <p class="themes__hint">Палитры собраны по обложкам. Выбор запоминается в браузере.</p>
+      </div>
+
+      <fieldset class="themes__group">
+        <legend class="sr-only">Выберите альбом, по которому оформить панель</legend>
+        <div class="themes__list">
+          <label class="theme" style="--chip-paper:#faf8f2;--chip-ink:#141312;--chip-a:#1c1a19;--chip-b:#8b877f;--chip-c:#5f5b54">
+            <input class="theme__input" type="radio" name="theme" value="everything">
+            <span class="theme__body">
+              <span class="theme__swatches" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="theme__name">Everything Is a Lot</span>
+              <span class="theme__year">2015</span>
+              <span class="theme__mark" aria-hidden="true">✓</span>
+            </span>
+          </label>
+
+          <label class="theme" style="--chip-paper:#11101d;--chip-ink:#f2ecf8;--chip-a:#e5468a;--chip-b:#f2c631;--chip-c:#58c7d8">
+            <input class="theme__input" type="radio" name="theme" value="selfish">
+            <span class="theme__body">
+              <span class="theme__swatches" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="theme__name">SELF-iSH</span>
+              <span class="theme__year">2016</span>
+              <span class="theme__mark" aria-hidden="true">✓</span>
+            </span>
+          </label>
+
+          <label class="theme" style="--chip-paper:#f4eee4;--chip-ink:#141110;--chip-a:#b83f68;--chip-b:#7b5aa6;--chip-c:#3f6f6b">
+            <input class="theme__input" type="radio" name="theme" value="normal" checked>
+            <span class="theme__body">
+              <span class="theme__swatches" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="theme__name">The Normal Album</span>
+              <span class="theme__year">2020</span>
+              <span class="theme__mark" aria-hidden="true">✓</span>
+            </span>
+          </label>
+
+          <label class="theme" style="--chip-paper:#17120c;--chip-ink:#f4e7cd;--chip-a:#e0a12c;--chip-b:#b3501f;--chip-c:#8f9a7a">
+            <input class="theme__input" type="radio" name="theme" value="in-case">
+            <span class="theme__body">
+              <span class="theme__swatches" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="theme__name">In case I make it,</span>
+              <span class="theme__year">2022</span>
+              <span class="theme__mark" aria-hidden="true">✓</span>
+            </span>
+          </label>
+        </div>
+      </fieldset>
+    </div>
+  </section>
+
+  <noscript>
+    <p class="noscript">Панель загружает погоду и книги через JavaScript — включите его, чтобы увидеть данные.</p>
+  </noscript>
+
+  <main class="layout" id="main">
+
+    <!-- Виджет 1. Погода в городе концерта. API: Open-Meteo -->
+    <section class="card card--weather" id="weather-card" aria-labelledby="weather-title">
+      <header class="card__head">
+        <p class="card__eyebrow">Open-Meteo · текущая погода</p>
+        <h2 class="card__title" id="weather-title">Погода в городе</h2>
+      </header>
+
+      <form class="controls" id="weather-form">
+        <div class="field">
+          <label class="field__label" for="city">Город концерта</label>
+          <select class="field__control field__control--select" id="city" name="city" autocomplete="off">
+            <option value="new-york">Нью-Йорк</option>
+            <option value="philadelphia">Филадельфия</option>
+            <option value="chicago">Чикаго</option>
+            <option value="los-angeles">Лос-Анджелес</option>
+            <option value="london">Лондон</option>
+            <option value="berlin" selected>Берлин</option>
+            <option value="amsterdam">Амстердам</option>
+          </select>
+        </div>
+        <button class="btn btn--primary" id="weather-submit" type="submit">Обновить</button>
+      </form>
+
+      <div class="weather" id="weather-body" aria-busy="false">
+        <div class="weather__main">
+          <p class="weather__temp">
+            <span class="weather__value" id="weather-temp">—</span>
+            <span class="weather__unit">°C</span>
+          </p>
+          <p class="weather__cond">
+            <span class="weather__glyph" id="weather-glyph" aria-hidden="true"></span>
+            <span id="weather-cond">Выберите город и нажмите «Обновить»</span>
+          </p>
+        </div>
+        <dl class="weather__details">
+          <div class="weather__detail">
+            <dt>Ощущается</dt>
+            <dd id="weather-feels">—</dd>
+          </div>
+          <div class="weather__detail">
+            <dt>Ветер</dt>
+            <dd id="weather-wind">—</dd>
+          </div>
+          <div class="weather__detail">
+            <dt>Влажность</dt>
+            <dd id="weather-humidity">—</dd>
+          </div>
+          <div class="weather__detail">
+            <dt>Осадки</dt>
+            <dd id="weather-precip">—</dd>
+          </div>
+        </dl>
+      </div>
+
+      <p class="state" id="weather-state" role="status" aria-live="polite"></p>
+
+      <footer class="card__foot">
+        <p class="card__meta">
+          <span class="card__source">Источник: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></span>
+          <span class="card__dot" aria-hidden="true">·</span>
+          <span id="weather-updated">ещё не обновлялось</span>
+          <span class="badge" id="weather-stale" hidden>устарело</span>
+        </p>
+        <button class="btn btn--small" id="weather-retry" type="button" hidden>Повторить</button>
+      </footer>
+    </section>
+
+    <!-- Виджет 2. Книги в дорогу. API: Open Library Search -->
+    <section class="card card--books" id="books-card" aria-labelledby="books-title">
+      <header class="card__head">
+        <p class="card__eyebrow">Open Library · search API</p>
+        <h2 class="card__title" id="books-title">Книга в дорогу</h2>
+      </header>
+
+      <form class="controls" id="books-form">
+        <div class="field">
+          <label class="field__label" for="books-query">Тема или автор</label>
+          <input
+            class="field__control"
+            id="books-query"
+            name="q"
+            type="search"
+            value="Кафка"
+            placeholder="Например: Кафка"
+            autocomplete="off"
+            spellcheck="false"
+            list="book-suggestions"
+          >
+          <datalist id="book-suggestions">
+            <option value="Кафка"></option>
+            <option value="Camus"></option>
+            <option value="Kafka"></option>
+            <option value="Гоголь"></option>
+            <option value="Стругацкие"></option>
+            <option value="absurd"></option>
+            <option value="cabaret"></option>
+            <option value="dada"></option>
+          </datalist>
+        </div>
+        <button class="btn btn--primary" id="books-submit" type="submit">Найти</button>
+      </form>
+
+      <p class="hint">Ищем в каталоге Open Library. Ссылка ведёт на карточку книги, а не на полный текст.</p>
+
+      <p class="state" id="books-state" role="status" aria-live="polite"></p>
+      <ol class="books" id="books-list" aria-label="Найденные книги"></ol>
+
+      <footer class="card__foot">
+        <p class="card__meta">
+          <span class="card__source">Источник: <a href="https://openlibrary.org/" target="_blank" rel="noopener">Open Library</a></span>
+          <span class="card__dot" aria-hidden="true">·</span>
+          <span id="books-updated">ещё не обновлялось</span>
+          <span class="badge" id="books-stale" hidden>устарело</span>
+        </p>
+        <button class="btn btn--small" id="books-retry" type="button" hidden>Повторить</button>
+      </footer>
+    </section>
+
+    <!-- Виджет 3. Локальный сетлист -->
+    <section class="card card--setlist" id="setlist-card" aria-labelledby="setlist-title">
+      <header class="card__head">
+        <p class="card__eyebrow">Локально · localStorage</p>
+        <h2 class="card__title" id="setlist-title">Сетлист вечера</h2>
+      </header>
+
+      <form class="controls" id="setlist-form">
+        <div class="field">
+          <label class="field__label" for="track">Название трека</label>
+          <input
+            class="field__control"
+            id="track"
+            name="track"
+            type="text"
+            maxlength="80"
+            placeholder="Например: I/Me/Myself"
+            autocomplete="off"
+            list="track-suggestions"
+          >
+          <datalist id="track-suggestions">
+            <option value="I/Me/Myself"></option>
+            <option value="The Main Character"></option>
+            <option value="Laplace's Angel (Hurt People? Hurt People!)"></option>
+            <option value="2econd 2ight 2eer (that was fun, goodbye.)"></option>
+            <option value="Against the Kitchen Floor"></option>
+            <option value="Memento Mori: the most important thing in the world"></option>
+            <option value="BlackBoxWarrior - OKULTRA"></option>
+            <option value="Dr. Sunshine Is Dead"></option>
+            <option value="Hand Me My Shovel, I'm Going In!"></option>
+            <option value="Love, Me Normally"></option>
+            <option value="Tomcat Disposables"></option>
+            <option value="Cicada Days"></option>
+            <option value="Vampire Reference in a Minor Key"></option>
+            <option value="Willard!"></option>
+            <option value="Your Body, My Temple"></option>
+            <option value="Euthanasia"></option>
+            <option value="Becoming the Lastnames"></option>
+            <option value="Skeleton Appreciation Day in Vestal, NY (Bones)"></option>
+            <option value="Cotard's Solution (Anatta, Dukkha, Anicca)"></option>
+            <option value="Front Street"></option>
+            <option value="2012"></option>
+          </datalist>
+        </div>
+        <button class="btn btn--primary" id="setlist-submit" type="submit">Добавить</button>
+      </form>
+
+      <p class="note" id="setlist-note" role="status" aria-live="polite"></p>
+
+      <div class="progress">
+        <p class="progress__label" id="setlist-count">0 из 0 сыграно</p>
+        <div class="progress__bar" role="progressbar" aria-label="Сыграно треков" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span class="progress__fill" id="setlist-bar"></span>
+        </div>
+      </div>
+
+      <ul class="tracks" id="setlist-list"></ul>
+      <p class="empty" id="setlist-empty" hidden>Пока пусто: добавьте трек, который ждёте больше всего.</p>
+
+      <footer class="card__foot">
+        <p class="card__meta">Список хранится только в этом браузере</p>
+        <button class="btn btn--quiet btn--small" id="setlist-clear" type="button">Очистить</button>
+      </footer>
+    </section>
+
+    <!-- Виджет 4. Локальный чек-лист -->
+    <section class="card card--pack" id="pack-card" aria-labelledby="pack-title">
+      <header class="card__head">
+        <p class="card__eyebrow">Локально · localStorage</p>
+        <h2 class="card__title" id="pack-title">Что взять с собой</h2>
+      </header>
+
+      <fieldset class="pack">
+        <legend class="sr-only">Чек-лист вещей на концерт</legend>
+        <div id="pack-list"></div>
+      </fieldset>
+
+      <div class="progress">
+        <p class="progress__label" id="pack-count">0 из 8 собрано</p>
+        <div class="progress__bar" role="progressbar" aria-label="Собрано вещей" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span class="progress__fill progress__fill--dark" id="pack-bar"></span>
+        </div>
+      </div>
+
+      <footer class="card__foot">
+        <p class="card__meta">Отметки сохраняются в этом браузере</p>
+        <button class="btn btn--quiet btn--small" id="pack-reset" type="button">Сбросить</button>
+      </footer>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p class="footer__text">
+      Погода: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0).
+      Книги: <a href="https://openlibrary.org/" target="_blank" rel="noopener">Open Library</a>.
+      Данные показываются как пришли, без правок.
+    </p>
+    <p class="footer__text footer__text--accent">Учебный проект · практика 3 · посвящается Will Wood.</p>
+  </footer>
+
+  <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+</body>
+</html>
